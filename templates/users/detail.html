@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.first_name }} {{ user.last_name }}{% endblock %}
+{% block header %}User Detail{% endblock %}
+
+{% block content %}
+  <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+  <img src="{{ user.image_url }}" alt="profile" width="150">
+
+  <p>
+    <a href="/users/{{ user.id }}/edit">Edit</a>
+  </p>
+
+  <form action="/users/{{ user.id }}/delete" method="POST">
+    <button type="submit">Delete</button>
+  </form>
+
+  <p><a href="/users">Back to Users</a></p>
+{% endblock %}

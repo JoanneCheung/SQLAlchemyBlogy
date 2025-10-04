@@ -1,0 +1,13 @@
+blinker==1.4
+Click==7.0
+Flask==3.0.3
+Flask-DebugToolbar==0.14.1
+Flask-SQLAlchemy==3.1.1
+itsdangerous==1.1.0
+Jinja2==2.10.1
+MarkupSafe==1.1.1
+psycopg2-binary==2.9.9
+pytest==8.3.2
+SQLAlchemy==2.0.31
+Werkzeug==3.0.3
+

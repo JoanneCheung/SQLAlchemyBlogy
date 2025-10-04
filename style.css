@@ -1,0 +1,239 @@
+/* static/style.css
+   Clean, simple styles for the user app
+*/
+
+/* --- Variables-ish (kept simple for wide support) --- */
+:root {
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1e40af;
+  --danger: #dc2626;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --container-width: 900px;
+  --gap: 18px;
+}
+
+/* --- Global / Reset-ish --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* --- Layout container --- */
+.container {
+  max-width: var(--container-width);
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+/* --- Header --- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.header-actions a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- Card / List --- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: var(--gap);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.card small {
+  color: var(--muted);
+}
+
+/* User avatar */
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #eef2ff;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* User info area */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Title and links */
+.user-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.user-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* --- Buttons & links --- */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 120ms ease, transform 80ms ease;
+  box-shadow: 0 2px 6px rgba(37,99,235,0.12);
+}
+
+button:hover,
+.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: none;
+  border: 1px solid rgba(37,99,235,0.12);
+}
+
+.btn-danger {
+  background: var(--danger);
+  box-shadow: 0 2px 6px rgba(220,38,38,0.12);
+}
+
+/* Links inside text */
+a.inline-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* --- Forms --- */
+form {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 680px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="email"],
+textarea,
+select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.06);
+  background: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(37,99,235,0.9);
+  box-shadow: 0 6px 18px rgba(37,99,235,0.06);
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* --- Detail / Empty states --- */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 720px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .user-actions {
+    margin-left: 8px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --- Tiny utilities --- */
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.text-muted { color: var(--muted); font-size: 0.95rem; }
+.small { font-size: 0.85rem; color: var(--muted); }
+.center { text-align: center; }
